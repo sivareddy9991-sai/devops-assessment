@@ -1,0 +1,16 @@
+﻿services:
+  db:
+    image: postgres:16
+    container_name: hotel-booking-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hotel_bookings
+      POSTGRES_USER: app_admin
+      POSTGRES_PASSWORD: localdevpassword
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
