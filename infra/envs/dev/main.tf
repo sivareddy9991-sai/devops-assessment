@@ -1,34 +1,31 @@
-variable "aws_region" {
-  description = "AWS region to deploy into"
-  type        = string
-  default     = "us-east-1"
+module "network" {
+  source = "../../modules/network"
+
+  project_name = var.project_name
+  environment  = var.environment
 }
 
-variable "project_name" {
-  description = "Name prefix for all resources"
-  type        = string
-  default     = "hotel-booking"
+module "ecs" {
+  source = "../../modules/ecs"
+
+  project_name           = var.project_name
+  environment            = var.environment
+  vpc_id                 = module.network.vpc_id
+  public_subnet_ids      = module.network.public_subnet_ids
+  private_app_subnet_ids = module.network.private_app_subnet_ids
+  alb_security_group_id  = module.network.alb_security_group_id
+  ecs_security_group_id  = module.network.ecs_security_group_id
+  container_image        = var.container_image
 }
 
-variable "environment" {
-  description = "Deployment environment"
-  type        = string
-  default     = "dev"
-}
+module "rds" {
+  source = "../../modules/rds"
 
-variable "container_image" {
-  description = "Container image to deploy for the app"
-  type        = string
-}
-
-variable "db_username" {
-  description = "Master username for the database"
-  type        = string
-  default     = "app_admin"
-}
-
-variable "db_password" {
-  description = "Master password for the database"
-  type        = string
-  sensitive   = true
+  project_name          = var.project_name
+  environment           = var.environment
+  vpc_id                = module.network.vpc_id
+  private_db_subnet_ids = module.network.private_db_subnet_ids
+  rds_security_group_id = module.network.rds_security_group_id
+  db_username           = var.db_username
+  db_password           = var.db_password
 }
