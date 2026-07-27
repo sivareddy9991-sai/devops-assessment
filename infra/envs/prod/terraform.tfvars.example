@@ -1,0 +1,11 @@
+aws_region      = "us-east-1"
+project_name    = "hotel-booking"
+environment     = "prod"
+container_image = "123456789012.dkr.ecr.us-east-1.amazonaws.com/hotel-booking-app:latest"
+db_username     = "app_admin"
+
+# db_password is intentionally NOT set here.
+# Supply it via an environment variable instead, e.g.:
+#   $env:TF_VAR_db_password = "your-strong-password-here"
+# Never write real secrets into a tfvars file, even a gitignored one —
+# environment variables leave no file on disk at all.
